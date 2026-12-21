@@ -5,39 +5,87 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TROXLOVER.IR</title>
 <style>
-body {
-  background:#050505;
-  color:#00eaff;
-  font-family:tahoma;
-  text-align:center;
-  padding:50px 15px;
+*{box-sizing:border-box}
+body{
+margin:0;
+background:#050505;
+color:#fff;
+font-family:tahoma;
+text-align:center;
 }
-h1 {font-size:35px;text-shadow:0 0 15px #00eaff;}
-.box {
-  border:1px solid #00eaff;
-  border-radius:15px;
-  padding:25px;
-  margin:30px auto;
-  max-width:400px;
+header{padding:45px 15px}
+h1{
+color:#00eaff;
+font-size:35px;
+text-shadow:0 0 20px #00eaff;
 }
-a {
-  display:block;
-  color:white;
-  background:#007bff;
-  padding:15px;
-  margin:15px;
-  border-radius:10px;
-  text-decoration:none;
+p{color:#aaa}
+.container{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:15px;
+padding:20px;
+max-width:550px;
+margin:auto;
 }
+.card{
+background:#101820;
+border:1px solid #00cfff;
+border-radius:18px;
+padding:25px 10px;
+text-decoration:none;
+color:white;
+transition:.3s;
+}
+.card:active{transform:scale(.95)}
+.emoji{font-size:38px;display:block;margin-bottom:12px}
+footer{padding:30px;color:#777}
 </style>
 </head>
 <body>
+
+<header>
 <h1>TROXLOVER.IR</h1>
 <p>به دنیای تکنولوژی خوش آمدید</p>
-<div class="box">
-<h2>TROX OFFICIAL</h2>
-<p>تکنولوژی | هوش مصنوعی | دنیای سایبری</p>
-<a href="https://instagram.com/TROXLOVER.IR">اینستاگرام من</a>
+</header>
+
+<div class="container">
+
+<a class="card" href="https://instagram.com/TROXLOVER.IR">
+<span class="emoji">📸</span>
+اینستاگرام
+</a>
+
+<a class="card" href="#ai">
+<span class="emoji">🤖</span>
+هوش مصنوعی
+</a>
+
+<a class="card" href="#tech">
+<span class="emoji">💻</span>
+تکنولوژی
+</a>
+
+<a class="card" href="#cyber">
+<span class="emoji">🛡️</span>
+امنیت سایبری
+</a>
+
+<a class="card" href="#videos">
+<span class="emoji">🎬</span>
+ویدیوها
+</a>
+
+<a class="card" href="mailto:contact@example.com">
+<span class="emoji">📩</span>
+ارتباط با ما
+</a>
+
 </div>
+
+<footer>
+© 2026 TROXLOVER.IR
+</footer>
+
 </body>
 </html>
