@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TROX Gallery</title>
+<style>
+body{background:#05070c;color:white;font-family:tahoma;text-align:center;padding:20px}
+h1{color:#00eaff}
+.box{border:1px solid #00eaff;border-radius:15px;padding:20px;margin:20px auto;max-width:500px}
+button{background:#007bff;color:white;border:0;padding:13px;border-radius:10px;margin:8px}
+input{max-width:100%;margin:15px}
+img{width:100%;max-width:300px;border-radius:12px;margin:10px}
+a{color:#00eaff}
+</style>
+</head>
+<body>
+<h1>📸 TROX GALLERY</h1>
+<p>گالری عکس اختصاصی TROX</p>
+
+<div class="box">
+<h3>انتخاب عکس از گوشی</h3>
+<input type="file" id="photos" accept="image/*" multiple>
+<div id="gallery"></div>
+</div>
+
+<a href="index.html">بازگشت به صفحه اصلی</a>
+
+<script>
+const input=document.getElementById('photos');
+const gallery=document.getElementById('gallery');
+
+input.addEventListener('change',()=>{
+gallery.innerHTML='';
+for(const file of input.files){
+const url=URL.createObjectURL(file);
+const img=document.createElement('img');
+img.src=url;
+gallery.appendChild(img);
+
+const link=document.createElement('a');
+link.href=url;
+link.download=file.name;
+link.textContent='دانلود عکس';
+gallery.appendChild(link);
+}
+});
+</script>
+</body>
+</html>
