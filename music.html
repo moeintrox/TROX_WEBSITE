@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TROX MUSIC</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#05070d;color:white;
+ font-family:Tahoma,sans-serif;text-align:center;padding:25px 15px
+}
+h1{color:#00d9ff;text-shadow:0 0 15px #00d9ff}
+.player{
+ max-width:420px;margin:35px auto;padding:25px;
+ background:#101725;border:1px solid #00cfff;
+ border-radius:22px;box-shadow:0 0 25px #003d55
+}
+.disc{
+ width:145px;height:145px;margin:20px auto;
+ border-radius:50%;background:radial-gradient(circle,#00d9ff 0 12%,#111 13% 48%,#00aacc 49% 52%,#111 53%);
+ box-shadow:0 0 25px #00bfff
+}
+#name{color:#00d9ff;overflow-wrap:anywhere}
+button,.choose{
+ background:#00cfff;color:#001018;border:0;
+ padding:12px 17px;border-radius:12px;
+ margin:7px;font-weight:bold;cursor:pointer
+}
+input[type=range]{width:100%;accent-color:#00d9ff}
+input[type=file]{display:none}
+</style>
+</head>
+<body>
+<h1>🎵 TROX MUSIC</h1>
+<p>دنیای موسیقی تو</p>
+
+<div class="player">
+ <div class="disc"></div>
+ <h2 id="name">هنوز آهنگی انتخاب نشده</h2>
+
+ <audio id="audio"></audio>
+
+ <input id="progress" type="range" value="0" min="0" max="100">
+
+ <div>
+  <button onclick="previous()">⏮ قبلی</button>
+  <button onclick="toggle()">▶ پخش / توقف</button>
+  <button onclick="next()">بعدی ⏭</button>
+ </div>
+
+ <p>صدای موسیقی</p>
+ <input id="volume" type="range" min="0" max="1" step="0.01" value="0.8">
+
+ <br><br>
+ <label class="choose" for="files">＋ انتخاب آهنگ از گوشی</label>
+ <input id="files" type="file" accept="audio/*" multiple>
+</div>
+
+<script>
+const audio=document.getElementById('audio');
+const files=document.getElementById('files');
+const nameBox=document.getElementById('name');
+const progress=document.getElementById('progress');
+let songs=[],index=0;
+
+function loadSong(){
+ if(!songs.length)return;
+ audio.src=songs[index].url;
+ nameBox.textContent=songs[index].name;
+ audio.play().catch(()=>{});
+}
+files.addEventListener('change',()=>{
+ songs.forEach(s=>URL.revokeObjectURL(s.url));
+ songs=Array.from(files.files).map(file=>({
+  name:file.name,
+  url:URL.createObjectURL(file)
+ }));
+ index=0;
+ loadSong();
+});
+function toggle(){
+ if(!audio.src)return;
+ if(audio.paused)audio.play();
+ else audio.pause();
+}
+function next(){
+ if(!songs.length)return;
+ index=(index+1)%songs.length;
+ loadSong();
+}
+function previous(){
+ if(!songs.length)return;
+ index=(index-1+songs.length)%songs.length;
+ loadSong();
+}
+audio.addEventListener('timeupdate',()=>{
+ if(audio.duration)
+ progress.value=(audio.currentTime/audio.duration)*100;
+});
+progress.addEventListener('input',()=>{
+ if(audio.duration)
+ audio.currentTime=(progress.value/100)*audio.duration;
+});
+document.getElementById('volume').addEventListener('input',e=>{
+ audio.volume=e.target.value;
+});
+audio.addEventListener('ended',next);
+audio.volume=0.8;
+</script>
+</body>
+</html>
+
